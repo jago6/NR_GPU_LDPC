@@ -55,16 +55,16 @@ float test_throughput(dev_mem<T>* d,
 
 int main() {
     // Simulation Params
-    constexpr auto snr_min = -5;
-    constexpr auto snr_max = 20;
+    constexpr auto snr_min = 0;
+    constexpr auto snr_max = 10;
     constexpr auto snr_step = 5;
-    constexpr auto n_codewords = 5000;
+    constexpr auto n_codewords = 50;
     constexpr auto n_info_bits =
         8424;  //  8424; MAX in 1 segment is 8424. Multiple segs not supported yet
     constexpr auto code_rate =
         1.0F / 3.0F;  // I don't have rate matching implemented yet. Stick with 1/3
-    constexpr auto n_cw_per_mcw = 2;
-    constexpr auto n_mcw = 20;
+    constexpr auto n_cw_per_mcw = 1;
+    constexpr auto n_mcw = 1;
     constexpr auto n_streams = 6;
     constexpr auto n_ldpc_iterations = 5;
     params p = {snr_min,   snr_max,      snr_step, n_codewords, n_info_bits,
